@@ -9,7 +9,7 @@ from apimusicbot import Config, MusicBot
 
 def get_music_bot() -> MusicBot:
     """Return a configured ``MusicBot`` instance with no API key required."""
-    cfg = Config(api_key="", allow_local_ytdlp_fallback=True)
+    cfg = Config(api_key="", allow_local_ytdlp_fallback=False)
     return MusicBot(config=cfg)
 
 
