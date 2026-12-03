@@ -16,8 +16,6 @@ import yt_dlp
 from bs4 import BeautifulSoup
 from youtubesearchpython import VideosSearch
 
-API_URL = ""
-API_KEY = ""
 
 
 def _search_yt_dlp(query: str):

@@ -69,8 +69,6 @@ httpx.post = _patched_post
 httpx.get = _patched_get
 
 # ── Config ────────────────────────────────────────────────────
-API_URL = ""
-API_KEY = ""
 
 # ── Dynamic imports with graceful fallbacks ───────────────────
 try:
