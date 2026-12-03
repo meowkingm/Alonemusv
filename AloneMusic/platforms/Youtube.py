@@ -254,13 +254,13 @@ class YouTubeAPI:
 
             bot = get_music_bot()
             d = await bot.get_details(link)
-                return {
-                    "title": d.title,
-                    "duration_min": d.duration_min,
-                    "duration_sec": d.duration_sec or 0,
-                    "thumbnail": d.thumbnail,
-                    "vidid": d.vidid,
-                }
+            return {
+                "title": d.title,
+                "duration_min": d.duration_min,
+                "duration_sec": d.duration_sec or 0,
+                "thumbnail": d.thumbnail,
+                "vidid": d.vidid,
+            }
         except Exception as e:
             logging.warning(f"Error fetching details from apimusicbot: {e}")
         return None
