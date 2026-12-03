@@ -574,26 +574,15 @@ class YouTubeAPI:
             link = self.base + link
 
         async def _dl_api(ql, dt, fp):
-            if not API_URL:
-                return False
-            vidid = extract_vidid(ql) or ql
-            params = {"query": vidid, "dl_type": dt}
-            if API_KEY:
-                params["api_key"] = API_KEY
             os.makedirs(os.path.dirname(fp), exist_ok=True)
             try:
-                async with httpx.AsyncClient(timeout=600.0, follow_redirects=True) as c:
-                    async with c.stream(
-                        "GET", f"{API_URL}/download", params=params
-                    ) as r:
-                        if r.status_code != 200:
-                            return False
-                        with open(fp, "wb") as f:
-                            async for chunk in r.aiter_bytes(131072):
-                                f.write(chunk)
-                return os.path.exists(fp) and os.path.getsize(fp) > 0
+                from AloneMusic.platforms._apimusicbot_bridge import get_music_bot
+
+                async with get_music_bot() as bot:
+                    res = await bot.download(ql, video=(dt == "video"), destination=fp)
+                    return os.path.exists(res.path) and os.path.getsize(res.path) > 0
             except Exception as e:
-                logging.warning(f"API download failed for {vidid}: {e}")
+                logging.warning(f"apimusicbot download failed for {ql}: {e}")
                 if os.path.exists(fp):
                     try:
                         os.remove(fp)
@@ -601,7 +590,7 @@ class YouTubeAPI:
                         pass
                 return False
 
-        if API_URL:
+        if True:
             dt = "video" if (video or songvideo) else "audio"
             link = self._clean_link(link)
             vidid = extract_vidid(link) or link
