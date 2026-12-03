@@ -249,31 +249,35 @@ class YouTubeAPI:
 
     async def _fetch_details(self, link):
         link = self._clean_link(link)
-        params = {"link": link}
-        if API_KEY:
-            params["api_key"] = API_KEY
         try:
-            r = await (await self.get_client()).get(f"{API_URL}/details", params=params)
-            if r.status_code == 200:
-                return r.json()
+            from AloneMusic.platforms._apimusicbot_bridge import get_music_bot
+
+            async with get_music_bot() as bot:
+                d = await bot.get_details(link)
+                return {
+                    "title": d.title,
+                    "duration_min": d.duration_min,
+                    "duration_sec": d.duration_sec or 0,
+                    "thumbnail": d.thumbnail,
+                    "vidid": d.vidid,
+                }
         except Exception as e:
-            logging.warning(f"Error fetching details from API: {e}")
+            logging.warning(f"Error fetching details from apimusicbot: {e}")
         return None
 
     async def details(self, link, videoid=None):
         if videoid:
             link = self.base + link
         link = self._clean_link(link)
-        if API_URL:
-            d = await self._fetch_details(link)
-            if d:
-                return (
-                    d.get("title"),
-                    d.get("duration_min"),
-                    d.get("duration_sec", 0),
-                    d.get("thumbnail"),
-                    d.get("vidid"),
-                )
+        d = await self._fetch_details(link)
+        if d:
+            return (
+                d.get("title"),
+                d.get("duration_min"),
+                d.get("duration_sec", 0),
+                d.get("thumbnail"),
+                d.get("vidid"),
+            )
         if VideosSearch:
             try:
                 res = await VideosSearch(link, limit=1).next()
