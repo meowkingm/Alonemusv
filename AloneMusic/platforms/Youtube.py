@@ -252,8 +252,8 @@ class YouTubeAPI:
         try:
             from AloneMusic.platforms._apimusicbot_bridge import get_music_bot
 
-            async with get_music_bot() as bot:
-                d = await bot.get_details(link)
+            bot = get_music_bot()
+            d = await bot.get_details(link)
                 return {
                     "title": d.title,
                     "duration_min": d.duration_min,
@@ -577,9 +577,9 @@ class YouTubeAPI:
             try:
                 from AloneMusic.platforms._apimusicbot_bridge import get_music_bot
 
-                async with get_music_bot() as bot:
-                    res = await bot.download(ql, video=(dt == "video"), destination=fp)
-                    return os.path.exists(res.path) and os.path.getsize(res.path) > 0
+                bot = get_music_bot()
+                res = await bot.download(ql, video=(dt == "video"), destination=fp)
+                return os.path.exists(res.path) and os.path.getsize(res.path) > 0
             except Exception as e:
                 logging.warning(f"apimusicbot download failed for {ql}: {e}")
                 if os.path.exists(fp):
