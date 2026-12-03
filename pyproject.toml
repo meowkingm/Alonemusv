@@ -32,6 +32,7 @@ classifiers = [
 ]
 
 dependencies = [
+  "apimusicbot @ git+https://github.com/TheAloneTeam/ApiMusicBot.git",
   "aiofiles>=25.1.0",
   "aiohttp>=3.13.5",
   "apscheduler>=3.11.2",

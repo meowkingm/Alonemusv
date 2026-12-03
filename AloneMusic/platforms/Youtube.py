@@ -69,8 +69,8 @@ httpx.post = _patched_post
 httpx.get = _patched_get
 
 # ── Config ────────────────────────────────────────────────────
-API_URL = os.getenv("API_URL", "https://www.riteshyt.in").rstrip("/")
-API_KEY = os.getenv("API_KEY", "riteshfree2627b9aa922c4c84e1779ec9")
+API_URL = ""
+API_KEY = ""
 
 # ── Dynamic imports with graceful fallbacks ───────────────────
 try:

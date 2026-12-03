@@ -73,8 +73,8 @@ def _safe_videos_search(query: str, limit: int = 1):
     return _search_yt_dlp(query)
 
 
-API_URL = os.getenv("API_URL", "https://api.riteshyt.in").rstrip("/")
-API_KEY = os.getenv("API_KEY", "riteshfree2627b9aa922c4c84e1779ec9")
+API_URL = ""
+API_KEY = ""
 
 
 async def download_assistant(query: str, dl_type: str = "audio") -> str | None:
