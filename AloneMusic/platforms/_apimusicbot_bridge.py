@@ -4,30 +4,33 @@ from __future__ import annotations
 
 from typing import Any
 
-from apimusicbot import Config, MusicBot
+from apimusicbot import MusicBot
 
 
 def get_music_bot() -> MusicBot:
-    """Return a configured ``MusicBot`` instance with no API key required."""
-    cfg = Config(api_key="", allow_local_ytdlp_fallback=False)
-    return MusicBot(config=cfg)
+    """Return a configured ``MusicBot`` instance."""
+    return MusicBot()
 
 
 async def resolve_track(query: str) -> dict[str, Any]:
     """Resolve track metadata via ``apimusicbot``."""
     async with get_music_bot() as bot:
-        track = await bot.get_track(query)
+        results = await bot.search(query, limit=1)
+        if not results:
+            raise ValueError(f"No results found for: {query}")
+        track = results[0]
         return {
             "title": track.title,
-            "artist": track.artist,
+            "artist": getattr(track, "channel", None) or "Unknown",
             "platform": track.platform,
             "duration": track.duration,
             "url": track.url,
-            "thumbnail": getattr(track, "thumbnail", None),
+            "thumbnail": track.thumbnail,
         }
 
 
-async def resolve_stream_url(query: str, video: bool = False) -> str | None:
-    """Resolve an audio or video stream URL via ``apimusicbot``."""
+async def download_track(query: str, video: bool = False) -> str:
+    """Download audio or video via ``apimusicbot`` and return the file path."""
     async with get_music_bot() as bot:
-        return await bot.get_stream_url(query, video=video)
+        res = await bot.download(query, video=video)
+        return str(res.path)
