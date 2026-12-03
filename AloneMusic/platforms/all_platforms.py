@@ -15,13 +15,13 @@ except Exception:
         os.getenv("API_URL")
         or os.getenv("ALONE_API_URL")
         or os.getenv("RITESH_API_URL")
-        or "https://api.riteshyt.in"
+        or ""
     ).rstrip("/")
     API_KEY = (
         os.getenv("API_KEY")
         or os.getenv("ALONE_API_KEY")
         or os.getenv("RITESH_API_KEY")
-        or "riteshfree7bf33e2c0825084d93617e83"
+        or ""
     )
     DEFAULT_API_URL = API_URL
     DEFAULT_API_KEY = API_KEY
