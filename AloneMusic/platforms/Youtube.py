@@ -393,19 +393,18 @@ class YouTubeAPI:
         if videoid:
             link = self.base + link
         link = self._clean_link(link)
-        if API_URL:
-            d = await self._fetch_details(link)
-            if d:
-                return (
-                    {
-                        "title": d.get("title"),
-                        "link": d.get("link"),
-                        "vidid": d.get("vidid"),
-                        "duration_min": d.get("duration_min"),
-                        "thumb": d.get("thumbnail"),
-                    },
-                    d.get("vidid"),
-                )
+        d = await self._fetch_details(link)
+        if d:
+            return (
+                {
+                    "title": d.get("title"),
+                    "link": d.get("link") or f"https://www.youtube.com/watch?v={d.get('vidid')}",
+                    "vidid": d.get("vidid"),
+                    "duration_min": d.get("duration_min"),
+                    "thumb": d.get("thumbnail"),
+                },
+                d.get("vidid"),
+            )
         if VideosSearch:
             try:
                 res = await VideosSearch(link, limit=1).next()
